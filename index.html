@@ -1,0 +1,1607 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>先生のための Google × 生成AI 6選｜手順書</title>
+<meta name="description" content="先生が20分で1つ試せる、Google の生成AI活用6選の手順書。画面の写真と、コピーして使えるプロンプトつき。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@800&family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#4285F4;--red:#EA4335;--yellow:#FBBC04;--green:#34A853;
+  --blue-d:#1A73E8;--red-d:#C5221F;--yellow-d:#F29900;--green-d:#188038;
+  --paper:#FAFAF8;--white:#fff;--ink:#202124;--ink-mid:#3C4043;--muted:#5F6368;--faint:#80868B;
+  --line:#DADCE0;--soft:#E8EAED;--focus:#1A73E8;
+  --jp:"Noto Sans JP","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;
+  --disp:"Anton","Noto Sans JP",sans-serif;
+  --lab:"Archivo","Noto Sans JP",sans-serif;
+  --c:var(--ink);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto}
+html,body{min-height:100vh;min-height:100dvh}
+body{
+  margin:0;padding:0 32px;background:var(--paper);color:var(--ink-mid);
+  font-family:var(--jp);font-weight:500;font-size:16px;line-height:1.8;
+  -webkit-text-size-adjust:100%;
+}
+a{color:var(--blue-d);text-underline-offset:3px;text-decoration-thickness:1px}
+a,p,li,td{overflow-wrap:anywhere}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{color:var(--ink)}
+h2{font-weight:900;font-size:clamp(22px,3.4vw,30px);line-height:1.35;letter-spacing:-.01em}
+h3{font-weight:700;font-size:17px;margin:28px 0 8px;padding-top:12px;border-top:1px solid var(--line)}
+b,strong{color:var(--ink);font-weight:700}
+.lb{font-family:var(--lab);font-weight:800;font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+
+button,.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  font:inherit;font-family:var(--jp);font-weight:700;font-size:15px;
+  min-height:44px;padding:8px 18px;border:0;border-radius:0;
+  background:var(--ink);color:#fff;cursor:pointer;text-decoration:none;
+  touch-action:manipulation;
+}
+button:hover,.btn:hover{opacity:.85}
+button:active,.btn:active{opacity:.7}
+button.sub,.btn.sub{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+button.mini{min-height:36px;padding:4px 12px;font-size:12px}
+.btn.is-disabled{background:var(--soft);color:var(--muted);cursor:default;pointer-events:none}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+
+/* 上端4色帯 */
+.bar{margin:0 -32px;height:12px;display:grid;grid-template-columns:repeat(4,1fr)}
+.bar i:nth-child(1){background:var(--blue)}
+.bar i:nth-child(2){background:var(--red)}
+.bar i:nth-child(3){background:var(--yellow)}
+.bar i:nth-child(4){background:var(--green)}
+
+/* 6列スイスグリッド縦線 */
+.wrap{position:relative;max-width:1120px;margin:auto;padding:0 0 80px;--cols:6;--gl:#D3D6DA}
+.wrap::before{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+  border-right:1px solid var(--gl);
+  background-image:linear-gradient(to right,var(--gl) 1px,transparent 1px);
+  background-size:calc(100%/var(--cols)) 100%;
+}
+.wrap>*{position:relative;z-index:1}
+
+/* 上部固定ナビゲーションタブ（8タブ） */
+.topbar{
+  position:sticky;top:0;z-index:20;
+  background:var(--paper);border-bottom:3px solid var(--ink);
+}
+.topbar-meta{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:10px 14px 8px;border-bottom:1px solid var(--gl);
+  font-size:12px;color:var(--muted);font-weight:700;
+}
+.topbar-meta .brand{font-family:var(--lab);font-weight:800;letter-spacing:.14em;color:var(--ink)}
+.tabs{
+  list-style:none;margin:0;padding:0;
+  display:grid;grid-template-columns:repeat(8,minmax(0,1fr));
+}
+.tabs li{border-right:1px solid var(--gl)}
+.tabs li:last-child{border-right:0}
+.tabs a{
+  display:flex;align-items:center;gap:6px;min-height:48px;height:100%;padding:8px 10px;
+  color:var(--ink-mid);text-decoration:none;font-weight:700;font-size:12px;line-height:1.25;
+  background:transparent;
+}
+.tabs a:hover{background:var(--white);color:var(--ink)}
+.tabs a.is-active{
+  background:var(--white);color:var(--ink);
+  box-shadow:inset 0 -4px 0 var(--c);
+}
+.tabs .no{font-family:var(--disp);font-size:20px;line-height:1;color:var(--c);white-space:nowrap}
+.tabs .word{font-family:var(--lab);font-weight:800;font-size:11px;letter-spacing:.1em;color:var(--c);white-space:nowrap}
+
+/* タブとページごとのテーマ色割り当て（01青・02赤・03黄・04緑・05青・06赤） */
+.tabs li:nth-child(1),[data-page-panel="top"]{--c:var(--ink)}
+.tabs li:nth-child(2),[data-page-panel="s1"]{--c:var(--blue)}
+.tabs li:nth-child(3),[data-page-panel="s2"]{--c:var(--red)}
+.tabs li:nth-child(4),[data-page-panel="s3"]{--c:var(--yellow-d)}
+.tabs li:nth-child(5),[data-page-panel="s4"]{--c:var(--green)}
+.tabs li:nth-child(6),[data-page-panel="s5"]{--c:var(--blue)}
+.tabs li:nth-child(7),[data-page-panel="s6"]{--c:var(--red)}
+.tabs li:nth-child(8),[data-page-panel="info"]{--c:var(--ink)}
+
+/* ページ切り替え制御 */
+.page{display:none}
+.page.is-active{display:block}
+
+/* 表紙：6×4 スイス・グリッド */
+.poster{
+  position:relative;display:grid;
+  --m:calc(min(100vw - 64px, 1120px) / 6);
+  grid-template-columns:repeat(6,1fr);
+  grid-template-rows:repeat(4,minmax(var(--m),auto));
+  border-bottom:3px solid var(--ink);
+}
+.cells{
+  grid-column:1/-1;grid-row:1/-1;display:grid;
+  grid-template-columns:subgrid;grid-template-rows:subgrid;
+  pointer-events:none;z-index:0!important;
+}
+.cells i{border-bottom:1px solid var(--gl)}
+.cells i:nth-last-child(-n+6){border-bottom:0}
+.p-label{grid-column:1/5;grid-row:1;align-self:start;padding:24px 24px 20px;line-height:1.7}
+.p-label span{color:var(--faint)}
+.p-date{
+  grid-column:1/5;grid-row:2;align-self:end;padding:20px 24px 16px;
+  font-family:var(--disp);font-size:clamp(96px,17vw,200px);line-height:.85;
+  letter-spacing:-.02em;color:var(--ink);
+}
+.p-title{grid-column:1/5;grid-row:3;align-self:end;padding:24px 24px 20px}
+.p-title h1{font-weight:900;font-size:clamp(30px,5.2vw,54px);line-height:1.2;letter-spacing:-.02em}
+.p-title h1 em{font-style:normal;color:var(--blue-d)}
+.sub-title{font-weight:700;font-size:clamp(16px,2.2vw,20px);color:var(--muted);margin-top:10px}
+.lead{grid-column:1/5;grid-row:4;align-self:start;padding:20px 24px 28px;max-width:38em}
+
+/* 4色の形：マスぴったり配置（赤2×2丸・青1×2半円柱・黄1×1四分円・緑1×1丸） */
+.shapes{display:contents}
+.shapes i{display:block;z-index:1;pointer-events:none}
+.s1{grid-column:5/7;grid-row:1/3;align-self:center;width:100%;aspect-ratio:1;border-radius:50%;background:var(--red)}
+.s2{grid-column:5;grid-row:3/5;width:100%;height:100%;border-radius:999px 999px 0 0;background:var(--blue)}
+.s3{grid-column:6;grid-row:3;align-self:end;width:100%;aspect-ratio:1;border-radius:0 100% 0 0;background:var(--yellow)}
+.s4{grid-column:6;grid-row:4;align-self:center;width:100%;aspect-ratio:1;border-radius:50%;background:var(--green)}
+
+/* 共通の約束 */
+.rule{
+  margin:36px 0 0 calc(100%/6 + 24px);padding:20px 0;
+  border-top:3px solid var(--red);border-bottom:1px solid var(--line);font-size:15px;
+}
+.rule::before{
+  content:"RULE";display:block;font-family:var(--lab);font-weight:800;
+  font-size:12px;letter-spacing:.16em;color:var(--red-d);margin-bottom:6px;
+}
+.rule ul{margin:10px 0 0;padding-left:20px}
+.rule li{margin:4px 0}
+
+/* 各節：左1列目に番号・ラベル、右に本文 */
+section{
+  display:grid;grid-template-columns:calc(100%/6) 24px minmax(0,1fr);gap:0;
+  margin-top:36px;padding-top:20px;border-top:3px solid var(--ink);
+}
+[data-page-panel]:not([data-page-panel="top"])>section:first-child{
+  margin-top:28px;border-top:0;padding-top:12px;
+}
+section>*{grid-column:3;min-width:0}
+section>.head{
+  grid-column:1/-1;display:grid;grid-template-columns:calc(100%/6) 24px minmax(0,1fr);
+  gap:0;align-items:end;margin-bottom:18px;
+}
+.head>*{grid-column:3}
+.head>.no,.head>.word{grid-column:1;margin-left:14px}
+.head .no{font-family:var(--disp);font-size:clamp(56px,8vw,96px);line-height:.85;color:var(--c)}
+.head .word{font-family:var(--lab);font-weight:800;font-size:13px;letter-spacing:.16em;color:var(--c);padding-bottom:6px}
+.head h2{grid-column:3}
+.head .time{grid-column:3;font-family:var(--jp);font-weight:700;font-size:13px;color:var(--muted);margin-top:4px}
+
+.goal{
+  padding:14px 0;margin-bottom:16px;
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  font-size:15px;color:var(--ink);
+}
+.goal b{
+  display:inline-block;margin-right:8px;font-family:var(--lab);font-weight:800;
+  font-size:11px;letter-spacing:.14em;color:var(--c);
+}
+
+/* デモ（見るもの）：枠なし・ページの色のうすい面 */
+.demo-box{
+  margin:0 0 28px;padding:18px 20px;border:0;
+  background:#EEF1F5;background:color-mix(in srgb,var(--c) 12%,#fff);
+}
+.demo-head{
+  display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 12px;margin-bottom:6px;
+  font-weight:900;font-size:15px;color:var(--ink);
+}
+.demo-head::before{
+  content:"デモ";flex:none;font-weight:900;font-size:13px;color:var(--ink);
+  padding:0 10px;background:var(--white);line-height:1.9;
+}
+.demo-box p{font-size:14px;line-height:1.7}
+
+/* スクショ差し込み枠 ＋ UI 操作図解 */
+.shot-slot{
+  margin-top:10px;padding:12px 14px;
+  border:2px dashed var(--gl);background:var(--white);
+  font-size:13px;color:var(--muted);
+}
+.shot-slot strong{
+  display:inline-block;margin-right:6px;font-family:var(--lab);font-weight:800;
+  font-size:11px;letter-spacing:.12em;color:var(--c);
+}
+.shot-slot img{
+  display:block;max-width:100%;height:auto;margin-top:8px;border:1px solid var(--line);
+}
+.ui-mock{
+  margin-top:10px;border:1px solid var(--line);background:var(--white);
+  font-size:12px;line-height:1.5;color:var(--ink-mid);
+}
+.ui-bar{
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;
+  padding:6px 10px;border-bottom:1px solid var(--line);background:var(--paper);
+  font-weight:700;font-size:11px;color:var(--ink);
+}
+.ui-split{display:grid;grid-template-columns:1.35fr 1fr}
+.ui-split.is-equal{grid-template-columns:1fr 1fr}
+.ui-split.is-3col{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ui-pane{padding:10px;min-width:0}
+.ui-pane+.ui-pane{border-left:1px solid var(--line)}
+.ui-pane-title{font-weight:700;font-size:11px;color:var(--muted);margin-bottom:6px}
+.ui-hit{
+  display:inline-block;padding:2px 7px;border:2px solid var(--red-d);
+  background:#FCE8E6;color:var(--red-d);font-weight:700;font-size:11px;
+}
+.ui-hit-block{
+  margin-top:6px;padding:6px 8px;border:2px solid var(--red-d);
+  background:#FCE8E6;color:var(--ink);font-size:11px;
+}
+.ui-tag{
+  display:inline-block;padding:1px 5px;margin-right:4px;
+  font-family:var(--lab);font-size:10px;font-weight:800;letter-spacing:.08em;
+  background:var(--ink);color:#fff;vertical-align:baseline;
+}
+.ui-tag.is-red{background:var(--red-d)}
+.ui-tag.is-blue{background:var(--blue-d)}
+.ui-tag.is-green{background:var(--green-d)}
+.ui-mini-btn{
+  display:inline-block;padding:2px 7px;border:1px solid var(--ink);
+  background:var(--paper);font-weight:700;font-size:11px;color:var(--ink);
+}
+.ui-row{padding:4px 0;border-bottom:1px dashed var(--line)}
+.ui-row:last-child{border-bottom:0}
+.ui-grid-mini{
+  width:100%;border-collapse:collapse;font-size:11px;margin:0;border-top:0;
+}
+.ui-grid-mini th,.ui-grid-mini td{
+  border:1px solid var(--line);padding:4px 6px;width:auto;white-space:nowrap;
+}
+.ui-grid-mini th{background:var(--paper);text-align:center}
+.ui-cap{
+  padding:6px 10px;border-top:1px solid var(--line);background:var(--paper);
+  font-size:11px;color:var(--muted);
+}
+
+.note{font-size:14px;color:var(--muted);margin-top:12px}
+.warn{
+  margin-top:16px;padding:12px 0;border-top:2px solid var(--red);border-bottom:1px solid var(--line);
+  font-size:14px;color:var(--ink-mid);
+}
+.warn strong{color:var(--red-d)}
+
+/* TOP 進捗サマリー */
+.progress-panel{
+  margin:14px 0 18px;padding:16px 18px;
+  border:2px solid var(--ink);background:var(--white);
+}
+.progress-top{
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;
+  font-size:14px;font-weight:700;color:var(--ink);
+}
+.progress-track{
+  margin-top:10px;height:10px;width:100%;background:var(--soft);overflow:hidden;
+}
+.progress-fill{
+  height:100%;width:0%;background:var(--green);transition:width .2s ease;
+}
+.badge{
+  display:inline-block;padding:2px 8px;font-size:12px;font-weight:700;
+  border:1px solid var(--line);background:var(--paper);color:var(--muted);
+  white-space:nowrap;
+}
+.badge.is-doing{border-color:var(--blue-d);background:#E8F0FE;color:var(--blue-d)}
+.badge.is-done{border-color:var(--green-d);background:var(--green-d);color:#fff}
+
+table{border-collapse:collapse;width:100%;font-size:15px;margin-top:12px;border-top:1px solid var(--ink)}
+th,td{border-bottom:1px solid var(--line);padding:12px 10px 12px 0;text-align:left;vertical-align:top}
+th{white-space:nowrap;color:var(--ink);font-weight:700;width:1%;padding-right:20px}
+.course-table th{font-family:var(--disp);font-weight:400;font-size:24px;line-height:1.2;letter-spacing:.02em}
+.course-table tr:nth-child(2) th{color:var(--blue-d)}
+.course-table tr:nth-child(3) th{color:var(--red-d)}
+.course-table tr:nth-child(4) th{color:var(--yellow-d)}
+.course-table tr:nth-child(5) th{color:var(--green-d)}
+.course-table tr:nth-child(6) th{color:var(--blue-d)}
+.course-table tr:nth-child(7) th{color:var(--red-d)}
+.course-table td.go{width:1%;white-space:nowrap;padding-right:0;vertical-align:middle}
+.go-link{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:44px;padding:8px 14px;border:2px solid var(--ink);
+  color:var(--ink);background:var(--white);text-decoration:none;
+  font-weight:700;font-size:13px;
+}
+.go-link:hover{background:var(--ink);color:#fff}
+
+ol.do{list-style:none;counter-reset:d;padding:0;margin:0}
+ol.do li{counter-increment:d;position:relative;padding:14px 0 14px 44px;border-bottom:1px solid var(--line)}
+ol.do li::before{
+  content:counter(d,decimal-leading-zero);position:absolute;left:0;top:13px;
+  font-family:var(--disp);font-size:22px;line-height:1.3;color:var(--c);
+}
+ol.do li:first-child{border-top:1px solid var(--line)}
+ol.do small{display:block;color:var(--muted);font-size:14px;margin-top:4px}
+
+/* プロンプト（コピーして使うもの）：黒い見出し＋黄色のコピーボタン */
+.prompt{margin-top:14px;border:2px solid var(--ink);background:var(--white)}
+.prompt-head{
+  display:flex;align-items:center;flex-wrap:wrap;gap:0 10px;
+  padding:0 0 0 16px;background:var(--ink);font-weight:700;font-size:14px;color:#fff;
+}
+.prompt-head::before{content:"プロンプト";font-weight:900;font-size:13px;color:var(--yellow)}
+.prompt.is-data .prompt-head::before{content:"練習データ"}
+.prompt.is-data pre{tab-size:4;max-height:200px}
+.prompt-head span{flex:1 1 auto;min-width:0;padding:8px 0}
+.prompt-head button{margin-left:auto;min-width:148px;min-height:52px;background:var(--yellow);color:var(--ink);font-size:16px;font-weight:900}
+.prompt-head button:focus-visible{outline-color:#fff;outline-offset:-5px}
+pre{
+  margin:0;padding:16px 18px;white-space:pre-wrap;word-break:break-word;
+  font-family:var(--jp);font-weight:500;font-size:14px;line-height:1.8;
+  max-height:360px;overflow:auto;color:var(--ink-mid);
+}
+.status{font-size:13px;color:var(--green-d);font-weight:700;min-height:22px;margin-top:6px}
+.fill{background:#FEF7E0;box-shadow:inset 0 -2px 0 var(--yellow);padding:0 2px}
+
+.min{display:inline-block;margin-right:8px;padding:0 7px;border:1px solid var(--c);font-family:var(--lab),var(--jp);font-weight:800;font-size:12px;line-height:1.7;color:var(--ink);background:var(--white)}
+
+/* 03：組み立て */
+.q{margin-top:18px}
+.label{display:block;font-weight:700;color:var(--ink);font-size:14px;margin-bottom:6px}
+.label small{display:inline!important;margin-left:8px;font-weight:500;font-size:12px!important}
+.row2{display:grid;grid-template-columns:1fr 2fr;gap:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:block;background:var(--white);color:var(--ink);box-shadow:inset 0 0 0 1px var(--faint);font-size:14px;text-align:left;line-height:1.4;padding:8px 12px}
+.chip small{margin-top:0!important;font-weight:500;font-size:12px!important}
+.chip:hover{opacity:1;box-shadow:inset 0 0 0 2px var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);color:#fff;box-shadow:none}
+.chip[aria-pressed="true"] small{color:#fff}
+input[type=text]{width:100%;min-width:0;min-height:48px;padding:10px 12px;border:2px solid var(--ink);border-radius:0;background:var(--white);font:inherit;font-size:16px;color:var(--ink)}
+input[type=text]::placeholder{color:var(--faint)}
+.missing{font-size:13px;color:var(--red-d);font-weight:700;margin-top:8px}
+
+/* 実際の画面の写真 */
+.shot{margin:12px 0 0;border:1px solid var(--line);background:var(--white)}
+.shot-open{display:block;width:100%;min-height:0;padding:0;background:none;cursor:zoom-in}
+.shot-open:hover{opacity:1}
+.shot-frame{position:relative;display:block;overflow:hidden}
+.shot-frame img{display:block;width:100%;height:auto}
+.shot-mark{position:absolute;border:3px solid var(--red);pointer-events:none}
+.shot-mark b{position:absolute;left:-3px;bottom:100%;min-width:22px;padding:0 5px;background:var(--red-d);color:#fff;font-family:var(--lab);font-size:13px;line-height:20px;text-align:center}
+.shot-mark.is-low b{bottom:auto;top:100%}
+.shot figcaption{padding:8px 12px;border-top:1px solid var(--line);font-size:13px;line-height:1.6;color:var(--ink-mid)}
+.shot-big{width:min(1200px,96vw);max-width:none;max-height:94vh;padding:0;border:2px solid var(--ink);background:var(--white)}
+.shot-big::backdrop{background:rgba(32,33,36,.8)}
+.shot-big .shot-close{position:sticky;top:0;left:0;z-index:2;display:block;width:100%;text-align:right}
+.shot-big .shot-frame{min-width:760px}
+@media (max-width:640px){
+  ol.do li>.prompt,ol.do li>.status{margin-left:-44px}
+  .prompt-head{padding:0}
+  .prompt-head::before{padding-left:14px}
+  .prompt-head button{flex:1 0 100%;margin:0}
+}
+
+/* 各講座下部の達成チェックリスト */
+.check-box{
+  margin-top:28px;padding:18px;
+  border:2px solid var(--ink);background:var(--white);
+}
+.check-head{
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;
+  padding-bottom:10px;border-bottom:2px solid var(--ink);
+}
+.check-title{display:flex;align-items:center;gap:10px;font-weight:900;font-size:15px;color:var(--ink)}
+.check-title::before{
+  content:"CHECK";font-family:var(--lab);font-weight:800;font-size:11px;
+  letter-spacing:.16em;color:#fff;background:var(--c);padding:2px 7px;
+}
+.check-count{font-size:13px;font-weight:700;color:var(--muted)}
+.check-list{display:grid;gap:8px;margin-top:12px}
+.check-item{
+  display:flex;align-items:center;gap:12px;min-height:48px;padding:10px 12px;
+  border:1px solid var(--line);background:var(--paper);cursor:pointer;
+  font-size:14px;color:var(--ink-mid);line-height:1.5;
+}
+.check-item:hover{border-color:var(--ink)}
+.check-item input[type="checkbox"]{
+  width:20px;height:20px;margin:0;flex:0 0 auto;accent-color:var(--green-d);cursor:pointer;
+}
+.check-item.is-checked{
+  border-color:var(--green-d);background:#E6F4EA;color:var(--ink);font-weight:700;
+}
+.check-foot{
+  margin-top:12px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;
+  font-size:13px;color:var(--muted);
+}
+
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px;align-items:center}
+.link-status{font-size:13px;color:var(--muted)}
+
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 24px;margin-top:20px}
+.cards div{border-top:6px solid var(--blue);padding:14px 0 0;font-size:15px}
+.cards div:nth-child(2){border-color:var(--red)}
+.cards div:nth-child(3){border-color:var(--yellow)}
+.cards b{display:block;margin-bottom:6px;font-size:16px}
+
+.ask{
+  margin:18px 0 0;padding:18px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);
+  font-size:clamp(17px,2.2vw,20px);font-weight:700;color:var(--ink);line-height:1.6;
+}
+.ask b{display:block;font-family:var(--lab);font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--blue-d);margin-bottom:6px}
+
+.placeholder{
+  padding:18px;border:2px dashed var(--muted);background:var(--white);margin-top:10px;
+}
+.placeholder b{display:block;font-size:15px;margin-bottom:6px}
+
+/* 下部ページ送り */
+.pager{
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;
+  margin-top:28px;padding-top:18px;border-top:2px solid var(--ink);
+}
+.pager a{
+  display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;
+  border:2px solid var(--ink);background:var(--white);color:var(--ink);
+  text-decoration:none;font-weight:700;font-size:14px;
+}
+.pager a:hover{background:var(--ink);color:#fff}
+
+.refs{padding-left:0;list-style:none;font-size:14px}
+.refs li{padding:8px 0;border-bottom:1px solid var(--line)}
+
+footer{margin-top:56px;padding-left:14px;padding-top:16px;border-top:3px solid var(--ink);font-size:13px;color:var(--muted)}
+footer p{margin-top:6px}
+
+@media(max-width:760px){
+  body{padding:0 16px}
+  .bar{margin:0 -16px}
+  .wrap{--cols:4}
+  .topbar-meta{padding:8px 10px;font-size:11px}
+  .topbar-meta span:last-child{display:none}
+  .tabs{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .tabs li{border-bottom:1px solid var(--gl)}
+  .tabs li:nth-child(4n){border-right:0}
+  .tabs li:nth-last-child(-n+4){border-bottom:0}
+  .tabs a{
+    flex-direction:column;align-items:flex-start;justify-content:center;
+    gap:2px;height:100%;min-height:50px;padding:6px 8px;font-size:11px;line-height:1.25;
+  }
+  .tabs .no,.tabs .word{white-space:nowrap}
+  .tabs .no{font-size:18px}
+  .tabs .word{font-size:11px}
+  .poster{
+    --m:calc((100vw - 32px) / 4);
+    grid-template-columns:repeat(4,1fr);
+    grid-template-rows:repeat(4,auto) repeat(2,var(--m));
+  }
+  .cells i:nth-last-child(-n+6){border-bottom:1px solid var(--gl)}
+  .cells i:nth-last-child(-n+4){border-bottom:0}
+  .p-label,.p-date,.p-title,.lead{grid-column:1/5;padding-left:14px;padding-right:14px}
+  .s1{grid-column:1/3;grid-row:5/7}
+  .s2{grid-column:3;grid-row:5/7}
+  .s3{grid-column:4;grid-row:5;align-self:end}
+  .s4{grid-column:4;grid-row:6}
+  .wrap::before{opacity:.55}
+  section,section>.head{grid-template-columns:14px minmax(0,1fr)}
+  .rule{margin-left:0}
+  .head .no{font-size:48px}
+  section>*{grid-column:2}
+  section>.head{grid-column:1/-1}
+  .head>*,.head h2,.head .time{grid-column:2}
+  .head>.no,.head>.word{grid-column:2;margin-left:0}
+  .cards{grid-template-columns:1fr;gap:20px}
+  .row2{grid-template-columns:1fr}
+  .ui-split,.ui-split.is-equal,.ui-split.is-3col{grid-template-columns:1fr}
+  .ui-pane+.ui-pane{border-left:0;border-top:1px solid var(--line)}
+  .course-table tr{display:grid;grid-template-columns:1fr;border-bottom:1px solid var(--line);padding:10px 0}
+  .course-table tr:first-child{display:none}
+  .course-table th,.course-table td,.course-table td.go{border-bottom:0;padding:4px 0;width:auto}
+  th{white-space:normal;width:auto}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.bar,.topbar,.shapes,.pager{display:none}.page{display:block!important}body{background:#fff}}
+</style>
+</head>
+<body>
+<div class="bar" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div class="wrap">
+
+<nav class="topbar" aria-label="ページ切り替え">
+<div class="topbar-meta">
+<span class="brand">先生のための Google × 生成AI 6選</span>
+<span>上のタブでページを切り替えられます</span>
+</div>
+<ol class="tabs">
+<li><a href="#top" data-page="top" class="is-active" aria-current="page"><span class="word">TOP</span>概要</a></li>
+<li><a href="#s1" data-page="s1"><span class="no">01</span>アプリ連携</a></li>
+<li><a href="#s2" data-page="s2"><span class="no">02</span>サイト共有</a></li>
+<li><a href="#s3" data-page="s3"><span class="no">03</span>授業づくり</a></li>
+<li><a href="#s4" data-page="s4"><span class="no">04</span>自動化</a></li>
+<li><a href="#s5" data-page="s5"><span class="no">05</span>Notebook</a></li>
+<li><a href="#s6" data-page="s6"><span class="no">06</span>学習サイト</a></li>
+<li><a href="#info" data-page="info"><span class="word">INFO</span>案内・HELP</a></li>
+</ol>
+</nav>
+
+<!-- ==================== PAGE: TOP ==================== -->
+<div class="page is-active" data-page-panel="top">
+<header>
+<div class="poster">
+<div class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<p class="lb p-label">校内研修の手順書（公開版）<br><span>2026.12 — 勝瀬 駿太</span></p>
+<p class="p-date" aria-label="6つの講座">01–06</p>
+<div class="p-title">
+<h1>明日の現場で使う<br><em>Google × 生成AI 6選</em></h1>
+<p class="sub-title">どれを選んでも「触る・作る・持ち帰る」が1回で完結</p>
+</div>
+<p class="lead">中学校の校内研修のために作った手順書です。いま自分の校務や授業に一番必要な1本を選んで、<b>20分</b>で作ります。画面の写真を見ながら、プロンプトをコピーして進められます。</p>
+<div class="shapes" aria-hidden="true"><i class="s1"></i><i class="s2"></i><i class="s3"></i><i class="s4"></i></div>
+</div>
+</header>
+
+<div class="rule">
+<strong>約束（全コース共通）：生徒の氏名・成績・指導記録・健康情報・校内の未公開情報は、AI に入れません。</strong>
+<ul>
+<li>練習では、公開されている資料・要領、または架空の文例だけを使います。</li>
+<li>AI が作るのは下書きまで。使うかどうかと最終確認は、先生が決めます。</li>
+<li>必ず<strong>学校の Google アカウント</strong>でログインして使います（私用アカウントは使わない）。</li>
+</ul>
+</div>
+
+<section id="flow">
+<div class="head"><span class="word">TIME</span><h2>校内研修で使うとき（40分）</h2></div>
+<table>
+<tr><th>3分</th><td><b>はじめに</b>　約束を確かめて、講座を1つ選ぶ</td></tr>
+<tr><th>7分</th><td><b>デモ</b>　講師の画面で、できあがりまでを見る</td></tr>
+<tr><th>20分</th><td><b>やってみる</b>　選んだ講座のページを見ながら作る</td></tr>
+<tr><th>7分</th><td><b>見合う</b>　隣の先生と画面を見せ合う</td></tr>
+<tr><th>3分</th><td><b>ふりかえり</b>　これから使う場面を1つ決める</td></tr>
+</table>
+</section>
+
+<section id="vote">
+<div class="head"><span class="word">SELECT</span><h2>6つの講座と進捗状況</h2><span class="time">各ページの下でチェックを付けると、ここに集まります</span></div>
+<p>選ぶのは1つです。迷ったら <strong>01 アプリ連携</strong> か <strong>05 Gemini Notebook</strong> から始めてください。残りの講座も、自分のペースで進められます。</p>
+
+<div class="progress-panel" aria-live="polite">
+<div class="progress-top">
+<span id="total-progress-text">全体の進捗：0 / 18 項目完了（0%）</span>
+<button type="button" class="sub mini" id="reset-progress-btn">進捗をリセット</button>
+</div>
+<div class="progress-track"><div class="progress-fill" id="total-progress-fill"></div></div>
+</div>
+
+<table class="course-table">
+<tr><th>#</th><td>テーマと持ち帰るもの</td><td>進捗</td><td>手順ページ</td></tr>
+<tr>
+<th>01</th>
+<td><b>アプリ内 Gemini 連携</b><br>Docs・Sheets・Slides それぞれのミニ時短ワザを1つずつ体験</td>
+<td><span class="badge" data-course-badge="s1">0/3 未着手</span></td>
+<td class="go"><a class="go-link" href="#s1" data-page="s1">01を開く →</a></td>
+</tr>
+<tr>
+<th>02</th>
+<td><b>Google サイト作成と共有</b><br>「教科の資料置き場（めあて＋リンク集）」を公開し、全員で見合う</td>
+<td><span class="badge" data-course-badge="s2">0/3 未着手</span></td>
+<td class="go"><a class="go-link" href="#s2" data-page="s2">02を開く →</a></td>
+</tr>
+<tr>
+<th>03</th>
+<td><b>授業での生成AI活用</b><br>自分の授業の1場面と「生徒が使うプロンプト」を作る</td>
+<td><span class="badge" data-course-badge="s3">0/3 未着手</span></td>
+<td class="go"><a class="go-link" href="#s3" data-page="s3">03を開く →</a></td>
+</tr>
+<tr>
+<th>04</th>
+<td><b>Workspace Studio で自動化</b><br>たまった振り返りを AI がまとめ、決まった時刻にメールで届ける仕組みを作る</td>
+<td><span class="badge" data-course-badge="s4">0/3 未着手</span></td>
+<td class="go"><a class="go-link" href="#s4" data-page="s4">04を開く →</a></td>
+</tr>
+<tr>
+<th>05</th>
+<td><b>Gemini Notebook 徹底活用</b><br>手持ち資料から PPTX・動くサイト・音声解説・コミックまで作成</td>
+<td><span class="badge" data-course-badge="s5">0/3 未着手</span></td>
+<td class="go"><a class="go-link" href="#s5" data-page="s5">05を開く →</a></td>
+</tr>
+<tr>
+<th>06</th>
+<td><b>Gemini（Canvas）で学習サイト→生徒共有</b><br>単元要点と「一発コピーできる生徒用プロンプト」入りサイトを作り Classroom で配る</td>
+<td><span class="badge" data-course-badge="s6">0/3 未着手</span></td>
+<td class="go"><a class="go-link" href="#s6" data-page="s6">06を開く →</a></td>
+</tr>
+</table>
+
+<div class="pager">
+<a href="#info" data-page="info">研修の考え方・HELP を見る</a>
+<a href="#s1" data-page="s1">01 アプリ連携へ進む →</a>
+</div>
+</section>
+</div>
+
+<!-- ==================== PAGE: 01 ==================== -->
+<div class="page" data-page-panel="s1">
+<section id="s1">
+<div class="head"><span class="no">01</span><h2>アプリ内 Gemini 連携（Docs・Sheets・Slides）</h2><span class="time">やってみる 20分</span></div>
+<p class="goal"><b>GOAL</b>Docs・Sheets・Slides それぞれで独立したミニ時短ワザを1つずつ体験し、明日の校務で使える状態にする。</p>
+
+<div class="demo-box">
+<div class="demo-head">3つのアプリのミニ時短ワザ</div>
+<p>① Docs で共有ドライブの資料を <code>@</code> 参照して案内文下書き ／ ② Sheets で、仕事の進み具合がひと目でわかるダッシュボードを作成 ／ ③ Slides サイドバーで単元導入スライドのたたき台を1枚生成、の3つを順に見せます。</p>
+</div>
+
+<ol class="do">
+<li><span class="min">6分</span><strong>Docs のミニワザ</strong>：Google ドキュメント右上の「Gemini（きらめきアイコン）」を押し、右の欄に下の頼み方を貼って送ります。下書きが本文に入ります。<small>貼ったら、はじめの「@〔　〕」を消し、自分で <code>@</code> を打って資料を選びます。</small>
+<div class="prompt"><div class="prompt-head"><span>Docs の Gemini に貼る</span><button type="button" data-copy="p1">コピー</button></div>
+<pre id="p1">@〔参照したい共有ドライブのファイル名〕 の内容を踏まえて、3学期始業式に向けた生徒・保護者向けのお知らせ文の下書きを作ってください。
+・分量：A4用紙1枚に収まる程度
+・トーン：丁寧でわかりやすい表現
+・注意点：個人名や未確定の日程は〔　〕の空欄にすること</pre></div>
+<p class="status" role="status" aria-live="polite"></p>
+<div class="ui-mock" data-shot-id="01-1">
+<div class="ui-bar"><span>Google ドキュメント｜3学期案内（下書き）</span><span><span class="ui-hit">① ✦ Gemini</span> <span class="ui-mini-btn">共有</span></span></div>
+<div class="ui-split">
+<div class="ui-pane"><div class="ui-pane-title">本文エリア</div>3学期始業式のお知らせ<br>保護者の皆様へ…<br>下書きがここに入ります</div>
+<div class="ui-pane"><div class="ui-pane-title">Gemini サイドバー</div><div class="ui-hit-block"><span class="ui-tag is-red">②</span><code>@昨年度_3学期案内</code> を選択して送信</div><div style="margin-top:6px">共有ドライブから自動取得して下書きを生成</div></div>
+</div>
+<div class="ui-cap">操作図解 01-1：右上の ✦ を押し、サイドバーで「@」と打って共有ドライブの資料を呼び出します。</div>
+</div>
+</li>
+<li><span class="min">8分</span><strong>Sheets のミニワザ（A か B を1つ選ぶ）</strong>：Google スプレッドシートでも右上の ✦ を押し、下の頼み方を貼って送ります。作り方の案が出たら「承認」を押します。<small>できるまで、A は2〜3分、B は3〜4分かかります。待つ間に、下の Slides を頼みます。</small>
+<p><strong>A　提出物チェック表</strong></p>
+<div class="prompt"><div class="prompt-head"><span>Sheets の Gemini に貼る（A）</span><button type="button" data-copy="p2">コピー</button></div>
+<pre id="p2">このシートに、中学校の提出物チェック表（35人分・ダミー番号1〜35）の骨組みを作ってください。
+・列：出席番号、課題A、課題B、課題C、未提出数（COUNTIF等の関数を入れる）
+・未提出が1つ以上ある行がわかる条件も提案してください</pre></div>
+<p class="status" role="status" aria-live="polite"></p>
+<div class="ui-mock" data-shot-id="01-2">
+<div class="ui-bar"><span>Google スプレッドシート｜提出物チェック表</span><span><span class="ui-hit">① ✦ Gemini</span></span></div>
+<div class="ui-split">
+<div class="ui-pane">
+<table class="ui-grid-mini">
+<tr><th>出席番号</th><th>課題A</th><th>課題B</th><th>未提出</th></tr>
+<tr><td>1</td><td>○</td><td>—</td><td><code>=COUNTIF(...)</code></td></tr>
+<tr><td>2</td><td>○</td><td>○</td><td>0</td></tr>
+</table>
+</div>
+<div class="ui-pane"><div class="ui-pane-title">Gemini サイドバー</div>「未提出を数える関数を作って」<div class="ui-hit-block"><span class="ui-tag is-red">②</span>案が出たら <strong>承認</strong> を押す</div></div>
+</div>
+<div class="ui-cap">操作図解 01-2：案を「承認」すると、表と式がシートに入ります。</div>
+</div>
+<p><strong>B　ダッシュボードとカンバンボード</strong>：仕事の一覧から、進み具合がひと目でわかる画面を作ります。できたら、元の表で「状況」を1つ選び直してみてください。カンバンの列が自動で変わります。</p>
+<div class="prompt"><div class="prompt-head"><span>Sheets の Gemini に貼る（B）</span><button type="button" data-copy="p9">コピー</button></div>
+<pre id="p9">〔校外学習〕の準備の仕事一覧（仕事・担当・しめきり・状況、ダミー10件）を、このシートに作ってください。
+・担当は、名前ではなく役割（担任、教務など）にする
+・「状況」は、未着手・進行中・完了から選べるプルダウンにする
+
+次に、新しいシート「ダッシュボード」に、式で次の2つを作ってください。
+・上：状況ごとの件数と、担当ごとの残りの件数のグラフ
+・下：未着手・進行中・完了の3列のカンバンボード
+元の表の「状況」を変えると、自動で列が移るようにしてください。</pre></div>
+<p class="status" role="status" aria-live="polite"></p>
+<div class="ui-mock" data-shot-id="01-4">
+<div class="ui-bar"><span>Google スプレッドシート｜ダッシュボード</span><span><span class="ui-hit">① ✦ Gemini</span></span></div>
+<div class="ui-split">
+<div class="ui-pane"><div class="ui-pane-title">元の表（シート1）</div><div class="ui-hit-block"><span class="ui-tag is-red">②</span>「状況」を選び直す</div></div>
+<div class="ui-pane"><div class="ui-pane-title">ダッシュボード</div>状況ごとの件数・担当ごとの残りのグラフ<br>未着手 ｜ 進行中 ｜ 完了</div>
+</div>
+<div class="ui-cap">操作図解 01-4：元の表の「状況」を変えると、ダッシュボードも自動で変わります。</div>
+</div>
+<small>カードを指で動かせる新機能「キャンバス」は、筆者の学校のアカウントにはまだ出ていません（2026年12月11日に確認）。</small>
+</li>
+<li><span class="min">6分</span><strong>Slides のミニワザ</strong>：Google スライドの右上の ✦ を押し、下の頼み方を貼って、単元の導入で使うスライドを1枚頼みます。「置き換える」で入れて、文字を1か所手直しします。
+<div class="prompt"><div class="prompt-head"><span>Slides の Gemini に貼る</span><button type="button" data-copy="p8">コピー</button></div>
+<pre id="p8">中学校〔学年・教科〕「〔単元名〕」の最初の授業で使う、導入のスライドを1枚作ってください。
+・めあて：「〔今日のめあて〕」
+・身近な例を2つ入れる
+・文字は大きく、短い言葉で</pre></div>
+<p class="status" role="status" aria-live="polite"></p>
+<div class="ui-mock" data-shot-id="01-3">
+<div class="ui-bar"><span>Google スライド｜単元導入</span><span><span class="ui-hit">① ✦ Gemini</span></span></div>
+<div class="ui-split">
+<div class="ui-pane"><div class="ui-pane-title">スライドプレビュー</div><strong>今日のめあて（生成案）</strong><br>・ポイント1：〇〇を比べる<br>・ポイント2：理由を書く</div>
+<div class="ui-pane"><div class="ui-pane-title">Gemini サイドバー</div><div class="ui-hit-block"><span class="ui-tag is-red">②</span>「スライドを作成」でテーマを入力</div><div style="margin-top:6px"><span class="ui-mini-btn">置き換える</span> でスライドに入る</div></div>
+</div>
+<div class="ui-cap">操作図解 01-3：できたスライドの文字を、自分のクラス向けに1か所直して完成させます。</div>
+</div>
+</li>
+</ol>
+
+<div class="warn"><strong>注意：</strong>Workspace アプリのサイドバーは教職員（18歳以上）の機能であり、生徒のアカウントでは使えません。アプリ連携を使うには Gemini の会話履歴設定がオンである必要があります（2026年12月9日現在）。</div>
+
+<div class="check-box" data-course-check="s1">
+<div class="check-head">
+<span class="check-title">できた！チェック（01 アプリ連携）</span>
+<span class="check-count" data-course-count="s1">0 / 3 完了</span>
+</div>
+<div class="check-list">
+<label class="check-item"><input type="checkbox" data-check="s1-1"><span>Docs で共有ドライブのファイルを <code>@</code> 呼び出しして下書きを出せた</span></label>
+<label class="check-item"><input type="checkbox" data-check="s1-2"><span>Sheets で、チェック表かダッシュボードを作れた</span></label>
+<label class="check-item"><input type="checkbox" data-check="s1-3"><span>Slides のサイドバーでスライドのたたき台を1枚以上作れた</span></label>
+</div>
+<div class="check-foot"><span>チェック内容はブラウザに自動保存されます</span><a href="#top" data-page="top">TOP で進捗を見る →</a></div>
+</div>
+
+<div class="pager">
+<a href="#top" data-page="top">← TOP（一覧・進捗）へ</a>
+<a href="#s2" data-page="s2">02 サイト共有へ進む →</a>
+</div>
+</section>
+</div>
+
+<!-- ==================== PAGE: 02 ==================== -->
+<div class="page" data-page-panel="s2">
+<section id="s2">
+<div class="head"><span class="no">02</span><h2>Google サイトの作成と生徒・職員への共有</h2><span class="time">やってみる 20分</span></div>
+<p class="goal"><b>GOAL</b>「教科の資料置き場（授業のめあて＋リンク集）」を公開し、全員の共有スプレッドシートで互いのページを見合う。</p>
+
+<div class="demo-box">
+<div class="demo-head">教科の資料置き場（めあて＋リンク集）1ページ公開</div>
+<p>単元の「めあて」と「学習用リンク・ワークシート」を並べた教科ポータルを1分で組み、<strong>学校のアカウントの人だけに公開 → 共有スプレッドシートへ提出</strong>する流れを実演します。</p>
+</div>
+
+<ol class="do">
+<li><span class="min">10分</span>Google ドライブの「新規 → その他 → Google サイト」から新規作成し、タイトルと「授業のめあて＋リンク集」を1ブロックだけ入れます。
+<div class="ui-mock" data-shot-id="02-1">
+<div class="ui-bar"><span>Google サイト編集画面｜〇〇科 資料置き場</span><span><span class="ui-mini-btn">公開</span></span></div>
+<div class="ui-split">
+<div class="ui-pane"><div class="ui-pane-title">ページ編集エリア</div><strong>2学期のまとめ・めあて</strong><br>・リンク①：確認クイズ<br>・リンク②：提出フォーム</div>
+<div class="ui-pane"><div class="ui-pane-title">右メニュー</div><div class="ui-hit-block"><span class="ui-tag is-red">①</span><strong>挿入</strong>（テキスト／ドライブ／埋め込み）</div></div>
+</div>
+<div class="ui-cap">操作図解 02-1：右メニューの「挿入」からテキストとリンクを1ブロックだけ置きます。</div>
+</div>
+</li>
+<li><span class="min">5分</span>右上の「公開」を押し、ウェブアドレスを英数字で決めます。<strong>「サイトを閲覧できるユーザー」が「（自分の学校や教育委員会の名前） の全員」</strong>になっているのを確かめてから、「公開」を押します。<small>教育委員会でまとめて使っているアカウントでは、ほかの学校の人も検索して開けます。生徒の名前や写真、校内だけの情報は置きません。</small>
+<div class="ui-mock" data-shot-id="02-2">
+<div class="ui-bar"><span>ウェブに公開ダイアログ</span><span><span class="ui-hit">① 右上の「公開」</span></span></div>
+<div class="ui-split is-equal">
+<div class="ui-pane"><div class="ui-pane-title">ウェブアドレス</div><code>sites.google.com/学校ドメイン/〇〇</code><br><small>半角英数字で決めます</small></div>
+<div class="ui-pane"><div class="ui-pane-title">閲覧できるユーザー</div><div class="ui-hit-block"><span class="ui-tag is-red">②</span><strong>「（学校や教育委員会の名前） の全員」</strong>か確かめる</div></div>
+</div>
+<div class="ui-cap">操作図解 02-2：「（学校や教育委員会の名前） の全員」になっているのを確かめてから公開します。</div>
+</div>
+</li>
+<li><span class="min">5分</span>公開したら、上の鎖のアイコンから URL をコピーし、研修で用意した共有スプレッドシートへ貼って隣の先生のページを開きます。<small>編集画面の URL（<code>/edit</code>）ではなく、必ず公開ページの URL を貼ります。</small>
+<div class="ui-mock" data-shot-id="02-3">
+<div class="ui-bar"><span>上部ツールバー</span><span><span class="ui-mini-btn">元に戻す</span> <span class="ui-hit">① 🔗 公開リンクをコピー</span> <span class="ui-mini-btn">公開 ▾</span></span></div>
+<div class="ui-pane">
+<div class="ui-row"><span class="ui-tag is-red">注意</span>アドレスバーの <code>.../edit</code> は編集用URLです。必ず鎖アイコンからコピーします。</div>
+<div class="ui-row"><span class="ui-tag is-green">②</span>共有スプレッドシートの「サイトの URL」の列に貼り、隣の人のリンクを開きます。</div>
+</div>
+<div class="ui-cap">操作図解 02-3：鎖アイコンで公開 URL をコピーして共有スプレッドシートへ集約します。</div>
+</div>
+</li>
+</ol>
+
+<p class="note">研修で使うときは、「お名前・教科・公開したサイトの URL」の3列のスプレッドシートを用意して、参加者に編集者で共有しておきます。1人で試すときは、この手順はとばせます。</p>
+<div class="warn"><strong>注意：</strong>自作の GAS ウェブアプリを Google サイトに埋め込む場合は、iPad 等での複数アカウント干渉に備えて、埋め込み枠のすぐ下に「直接開くリンク」を1行添えておくと安心です。</div>
+
+<div class="check-box" data-course-check="s2">
+<div class="check-head">
+<span class="check-title">できた！チェック（02 サイト共有）</span>
+<span class="check-count" data-course-count="s2">0 / 3 完了</span>
+</div>
+<div class="check-list">
+<label class="check-item"><input type="checkbox" data-check="s2-1"><span>「めあて＋リンク集」が入った1ページの Google サイトを作れた</span></label>
+<label class="check-item"><input type="checkbox" data-check="s2-2"><span>「（学校や教育委員会の名前） の全員」になっているのを確かめて公開できた</span></label>
+<label class="check-item"><input type="checkbox" data-check="s2-3"><span>公開用 URL を共有シートに貼り、ほかの先生のページを開いて確認できた</span></label>
+</div>
+<div class="check-foot"><span>チェック内容はブラウザに自動保存されます</span><a href="#top" data-page="top">TOP で進捗を見る →</a></div>
+</div>
+
+<div class="pager">
+<a href="#s1" data-page="s1">← 01 アプリ連携へ</a>
+<a href="#s3" data-page="s3">03 授業づくりへ進む →</a>
+</div>
+</section>
+</div>
+
+<!-- ==================== PAGE: 03 ==================== -->
+<div class="page" data-page-panel="s3">
+<section id="s3">
+<div class="head"><span class="no">03</span><h2>授業での生成AI活用</h2><span class="time">やってみる 20分</span></div>
+<p class="goal"><b>GOAL</b>自分の授業の1場面について、「生徒が使うプロンプト」と「立ち止まるポイント」を1つずつ作る。</p>
+
+<p>学校ぐるみで AI を授業に位置づけている、ある公立中学校の公開研究会で学んだことをもとにしています。大事にしたのは、<strong>意図は教師が決め、学ぶ主体は生徒</strong>ということです。</p>
+<div class="cards" style="margin-bottom:24px">
+<div><b>1　授業の設計シート</b>ねらいから逆算して、育みたい力と AI の使い方を1枚に書きます。</div>
+<div><b>2　AIAS のレベル</b>この場面で AI をどこまで使うかを先に決め、生徒と共有します。</div>
+<div><b>3　じっくり考えるポイント</b>AI を使う前か後に、生徒が自分で考える時間を置きます。</div>
+</div>
+
+<div class="demo-box">
+<div class="demo-head">中1技術「まねっこ図鑑」を組み立てる</div>
+<p>アイデアを6マスにかく場面です。AI は作る物を言わず、見本と仕組みだけを返します。生徒は<strong>自分で3マスかいてから</strong>使います。</p>
+<div class="actions" style="margin-top:10px"><button type="button" class="sub" id="w-example">この見本を下に入れる</button></div>
+</div>
+
+<ol class="do">
+<li><span class="min">5分</span><strong>選ぶ</strong>：授業の1場面を決めて、4つを選びます。
+<div class="q row2">
+<div><label class="label" for="w-subject">教科・学年</label><input type="text" id="w-subject" placeholder="例：技術・中1" autocomplete="off"></div>
+<div><label class="label" for="w-scene">どの授業の、どの場面か</label><input type="text" id="w-scene" placeholder="例：困りごとを解決する物のアイデアを、6マスにかく場面" autocomplete="off"></div>
+</div>
+<div class="q"><p class="label">育みたい力<small>いちばん伸ばしたいものを1つ</small></p><div class="chips" data-w="ability" role="group" aria-label="育みたい力"></div></div>
+<div class="q"><p class="label">AIAS のレベル<small>上ほど良い、ではありません。ねらいで選びます</small></p><div class="chips" data-w="aias" role="group" aria-label="AIAS のレベル"></div></div>
+<div class="q"><p class="label">じっくり考えるポイント<small>選んだあと、自分の言葉に直せます</small></p><div class="chips" data-w="slow" role="group" aria-label="じっくり考えるポイント"></div>
+<input type="text" id="w-slow" aria-label="じっくり考えるポイント（自分の言葉）" placeholder="例：AI の出力を見る前に、自分の予想を書く" autocomplete="off" style="margin-top:8px"></div>
+</li>
+<li><span class="min">10分</span><strong>Gemini でつくる</strong>：選んだものが入った頼み方をコピーして、Gemini に貼って送ります。
+<p class="missing" id="w-missing" role="status" aria-live="polite"></p>
+<div class="prompt"><div class="prompt-head"><span>Gemini に貼る</span><button type="button" data-copy="p3">コピー</button></div>
+<pre id="p3"></pre></div>
+<p class="status" role="status" aria-live="polite"></p>
+<div class="ui-mock" data-shot-id="03-1">
+<div class="ui-bar"><span>Gemini アプリ（学校アカウント）</span></div>
+<div class="ui-pane"><div class="ui-hit-block"><span class="ui-tag is-red">①</span>入力欄に貼り付けて、右下の送信を押す</div></div>
+<div class="ui-cap">03-1：コピーした頼み方を Gemini に貼って送ります。</div>
+</div>
+</li>
+<li><span class="min">5分</span><strong>一言で直す</strong>：出てきた「生徒用プロンプト」を生徒になったつもりで読み、気になる所を一言で返します。<small>例：「もっと短く」「答えを言わないように」「中1の言葉で」</small>
+<div class="ui-mock" data-shot-id="03-2">
+<div class="ui-bar"><span>Gemini の返事</span></div>
+<div class="ui-pane"><div class="ui-row"><strong>生徒用プロンプト</strong>（枠で囲まれて出ます）</div><div class="ui-hit-block"><span class="ui-tag is-red">②</span>続けて「もっと短く」と返す</div></div>
+<div class="ui-cap">03-2：枠の中が、生徒に配るプロンプトです。一言返すと直ります。</div>
+</div>
+</li>
+</ol>
+<p class="ask"><b>SHARE</b>その場面で、生徒はどこで立ち止まりますか？</p>
+<div class="warn"><strong>生徒に使わせる前に：</strong>事前学習と、保護者への情報提供・同意が済んでいることを確かめます。くわしくは、勤務校や自治体のガイドラインに合わせてください。</div>
+
+<div class="check-box" data-course-check="s3">
+<div class="check-head">
+<span class="check-title">できた！チェック（03 授業づくり）</span>
+<span class="check-count" data-course-count="s3">0 / 3 完了</span>
+</div>
+<div class="check-list">
+<label class="check-item"><input type="checkbox" data-check="s3-1"><span>授業の1場面と、AIAS のレベルを決められた</span></label>
+<label class="check-item"><input type="checkbox" data-check="s3-2"><span>Gemini で「生徒用プロンプト」を1つ作れた</span></label>
+<label class="check-item"><input type="checkbox" data-check="s3-3"><span>生徒が立ち止まるポイントを、隣の先生に説明できた</span></label>
+</div>
+<div class="check-foot"><span>チェック内容はブラウザに自動保存されます</span><a href="#top" data-page="top">TOP で進捗を見る →</a></div>
+</div>
+
+<div class="pager">
+<a href="#s2" data-page="s2">← 02 サイト共有へ</a>
+<a href="#s4" data-page="s4">04 自動化へ進む →</a>
+</div>
+</section>
+</div>
+
+<!-- ==================== PAGE: 04 ==================== -->
+<div class="page" data-page-panel="s4">
+<section id="s4">
+<div class="head"><span class="no">04</span><h2>Workspace Studio で振り返りをまとめる</h2><span class="time">やってみる 20分</span></div>
+<p class="goal"><b>GOAL</b>たまった振り返りを AI がまとめ、決まった時刻に自分のメールへ届ける流れを1つ動かす。</p>
+
+<div class="demo-box">
+<div class="demo-head">ダミーの振り返り10件を、1通のメールにまとめる</div>
+<p>練習用スプレッドシートの振り返りを、毎日16時に <strong>AI が「わかったこと・つまずき・次の時間にふれること」の3行にまとめ、自分のメールに届けます</strong>。</p>
+</div>
+
+<p>はじめに、練習用の表を作ります。<a href="https://sheets.new" target="_blank" rel="noopener">新しいスプレッドシート</a>を開き、下の練習データをコピーして、A1 のマスに貼ります。生徒の言葉は、すべて架空です。</p>
+<div class="prompt is-data"><div class="prompt-head"><span>スプレッドシートの A1 に貼る</span><button type="button" data-copy="d1">コピー</button></div>
+<pre id="d1">番号	わかったこと	まだ迷っていること
+1	比例は y=ax の形になることがわかった	文章から表を作るところ
+2	x が2倍になると y も2倍になる	特になし
+3	式に数を入れて計算できた	表に何を書けばいいかわからなくなった
+4	グラフは原点を通る直線になる	比例と反比例のちがい
+5	比例定数の求め方がわかった	文章題で、どれが x でどれが y か
+6	式に当てはめるのはできた	問題文を表にするところ
+7	グラフから式を作れた	特になし
+8	y=ax に数を入れればいい	文章が長いと、表が作れない
+9	友だちの説明で比例の意味がわかった	マイナスのときのグラフ
+10	比例の式を自分で作れた	表の作り方をもう一度やりたい</pre></div>
+<p class="status" role="status" aria-live="polite"></p>
+
+<ol class="do">
+<li><span class="min">4分</span><strong>いつ動くかを決める</strong>：<a href="https://studio.workspace.google.com/" target="_blank" rel="noopener">Workspace Studio</a> を開き、左上の「＋」で新しいフローを作ります。開始条件で「設定スケジュールで実行」を選び、毎日16時（4:00pm）にします。
+<div class="ui-mock" data-shot-id="04-1">
+<div class="ui-bar"><span>Workspace Studio｜フローの作成</span><span><span class="ui-hit">① 新しいフロー</span></span></div>
+<div class="ui-split is-3col">
+<div class="ui-pane"><span class="ui-tag is-red">1</span><strong>開始条件</strong><br>毎日16時になったら</div>
+<div class="ui-pane"><span class="ui-tag is-blue">2</span><strong>AI の処理</strong><br>振り返りを3行にまとめる</div>
+<div class="ui-pane"><span class="ui-tag is-green">3</span><strong>届ける</strong><br>自分のメールに送る</div>
+</div>
+<div class="ui-cap">04-1：「開始条件 → AI → 届ける」の3つをつなぐだけで動きます。</div>
+</div>
+</li>
+<li><span class="min">10分</span><strong>AI の手順をつなぐ</strong>：「シートのコンテンツを取得」で練習用のシートを選び、値を「すべて」にします。次に「Gemini に相談」を足し、<strong>はじめから入っている見本の文を消して</strong>、下の頼む文を貼ります。最後に「＋変数」で、シートの「わかったこと」「まだ迷っていること」を差し込みます。
+<div class="prompt"><div class="prompt-head"><span>「Gemini に相談」に貼る</span><button type="button" data-copy="p4">コピー</button></div>
+<pre id="p4">次は、ある授業の振り返り（複数の生徒の分）です。
+クラス全体の様子を、教師がすぐ読めるように3行でまとめてください。
+1. わかったこと：多くの生徒ができていること
+2. つまずき：複数の生徒に共通して、迷っていること
+3. 次の時間に：授業の初めに全体でふれるとよいこと
+・1人だけの内容は「1人」と書く
+・名前や個人がわかる書き方はしない
+・振り返りに書かれていないことは書かない
+振り返り：</pre></div>
+<p class="status" role="status" aria-live="polite"></p>
+<div class="ui-mock" data-shot-id="04-2">
+<div class="ui-bar"><span>手順の設定</span></div>
+<div class="ui-split is-equal">
+<div class="ui-pane"><div class="ui-pane-title">手順1：シートを読む</div>練習用の振り返りを選ぶ</div>
+<div class="ui-pane"><div class="ui-pane-title">手順2：Gemini に頼む</div><div class="ui-hit-block"><span class="ui-tag is-red">②</span>上の文を貼り、手順1の中身を差し込む</div></div>
+</div>
+<div class="ui-cap">04-2：頼む文の後ろに、前の手順で読んだ中身を差し込みます。</div>
+</div>
+</li>
+<li><span class="min">6分</span><strong>届けて、試す</strong>：「メールで通知する」を足します。自分あてに届く手順なので、宛先は要りません。件名を書き、「＋変数」で Gemini のまとめを差し込みます。「テスト実行」を押して、届くかを見ます。<small>「オンにする」を押すと、毎日16時に届きはじめます。試すだけなら、押さずに終わってかまいません。</small>
+<div class="ui-mock" data-shot-id="04-3">
+<div class="ui-bar"><span>届いたメール</span></div>
+<div class="ui-pane">
+<div class="ui-row">1. わかったこと：比例の式への当てはめは、ほとんどの生徒ができている。</div>
+<div class="ui-row">2. つまずき：文章から表を作るところで、手が止まる生徒が多い。</div>
+<div class="ui-row">3. 次の時間に：表の作り方を2分だけ、もう一度見せる。</div>
+</div>
+<div class="ui-cap">04-3：クラス全体の様子が、3行で届きます。</div>
+</div>
+</li>
+</ol>
+
+<div class="warn"><strong>練習では、ダミーの振り返りだけを使います。</strong>本物の振り返りを流すかどうかは、名前や個別の事情が入らない形を校内で決めてからにします。</div>
+
+<div class="check-box" data-course-check="s4">
+<div class="check-head">
+<span class="check-title">できた！チェック（04 自動化）</span>
+<span class="check-count" data-course-count="s4">0 / 3 完了</span>
+</div>
+<div class="check-list">
+<label class="check-item"><input type="checkbox" data-check="s4-1"><span>Workspace Studio で、毎日16時に動く設定ができた</span></label>
+<label class="check-item"><input type="checkbox" data-check="s4-2"><span>シートを読み、Gemini に頼む手順をつなげた</span></label>
+<label class="check-item"><input type="checkbox" data-check="s4-3"><span>テスト実行をして、3行のまとめが自分に届いた</span></label>
+</div>
+<div class="check-foot"><span>チェック内容はブラウザに自動保存されます</span><a href="#top" data-page="top">TOP で進捗を見る →</a></div>
+</div>
+
+<div class="pager">
+<a href="#s3" data-page="s3">← 03 授業づくりへ</a>
+<a href="#s5" data-page="s5">05 Notebook へ進む →</a>
+</div>
+</section>
+</div>
+
+<!-- ==================== PAGE: 05 ==================== -->
+<div class="page" data-page-panel="s5">
+<section id="s5">
+<div class="head"><span class="no">05</span><h2>Gemini Notebook（PPTX・サイト・音声・コミック）</h2><span class="time">やってみる 20分</span></div>
+<p class="goal"><b>GOAL</b>手持ち資料だけを読み込ませ、PPTX・動く Web サイト・音声解説・コミック（漫画）の4つの出力を体験する。</p>
+
+<div class="demo-box">
+<div class="demo-head">手持ちPDF1本から「4つの形」を一気に出力</div>
+<p>単元資料や学習指導要領 PDF を1本入れ、<strong>①PPTX スライド出力、②チェックリスト付き学習サイト作成、③音声解説で説明の抜けに気づく、④コミック</strong>までを一気に動かして見せます。生成には数分かかるので、待つ間に次を頼みます。</p>
+</div>
+
+<ol class="do">
+<li><span class="min">4分</span>新しいノートブックに手持ちの PDF やドキュメント（指導要領・自作プリント・行事要項など）を1〜2本入れます。下の頼み方をチャットに貼り、出典番号つきで答えるのを確かめます。
+<div class="prompt"><div class="prompt-head"><span>チャットに貼る（点検）</span><button type="button" data-copy="p6">コピー</button></div>
+<pre id="p6">あなたは〔役割：例 この単元を初めて学ぶ中学生／初めて読む保護者〕です。
+追加した資料を読み、次の3点を表にして教えてください。
+1. 初見で意味がわかりにくい言葉や表現
+2. 誤解が起きやすそうな箇所（説明が飛んでいる所）
+3. 授業や配布前に1行補うとよくなる提案</pre></div>
+<p class="status" role="status" aria-live="polite"></p>
+<div class="ui-mock" data-shot-id="05-1">
+<div class="ui-bar"><span>Gemini Notebook</span><span><span class="ui-hit">① ＋ ソースを追加</span></span></div>
+<div class="ui-split">
+<div class="ui-pane"><div class="ui-pane-title">ソース一覧</div>☑ 単元プリント.pdf<br>☑ 指導要領解説.pdf</div>
+<div class="ui-pane"><div class="ui-pane-title">チャット回答</div>資料によると要点は3つです。<span class="ui-hit">[1]</span><br><small>※番号を押すと元の箇所が開きます</small></div>
+</div>
+<div class="ui-cap">操作図解 05-1：左に資料を追加すると、右のチャットに根拠番号つきで答えます。</div>
+</div>
+</li>
+<li><span class="min">8分</span>チャットに下の頼み方のどちらかを貼り、<strong>スライド（PPTX）</strong>か、<strong>チェックリスト付きの動くサイト</strong>を作ります。
+<div class="prompt"><div class="prompt-head"><span>チャットに貼る（PPTX）</span><button type="button" data-copy="p10">コピー</button></div>
+<pre id="p10">追加した資料の内容だけを使って、〔対象：例 中1の生徒〕に説明するスライドを3枚作り、PPTX で出力してください。</pre></div>
+<p class="status" role="status" aria-live="polite"></p>
+<div class="prompt"><div class="prompt-head"><span>チャットに貼る（サイト）</span><button type="button" data-copy="p5">コピー</button></div>
+<pre id="p5">追加した資料の内容だけを使って、〔対象：例 中1の生徒〕が見て迷わない「Webサイト」を作ってください。
+・構成：全体のポイント3つ／持ち物・手順のチェックリスト（押してチェックできる形）／よくある質問Q&A
+・条件：資料に書いていないことは推測で書かないこと</pre></div>
+<p class="status" role="status" aria-live="polite"></p>
+<div class="ui-mock" data-shot-id="05-2">
+<div class="ui-bar"><span>チャット欄からの出力</span><span>新機能</span></div>
+<div class="ui-split is-equal">
+<div class="ui-pane"><div class="ui-pane-title">チャットの指示</div><div class="ui-hit-block"><span class="ui-tag is-red">②</span>「サイトを作って」または「PPTX で出力して」と送信</div></div>
+<div class="ui-pane"><div class="ui-pane-title">Studio / 生成物</div><div class="ui-row"><span class="ui-tag is-blue">SITE</span>新しいタブで開く（動くWeb）</div><div class="ui-row"><span class="ui-tag is-green">PPTX</span>編集できるスライドをダウンロード</div></div>
+</div>
+<div class="ui-cap">操作図解 05-2：資料の内容だけを根拠にした Web ページやスライド下書きが数分で出ます。</div>
+</div>
+</li>
+<li><span class="min">8分</span>Studio パネルから<strong>音声解説</strong>（自作プリントの説明の抜けを耳で確かめる）と、<strong>コミック機能</strong>を試します。<small>どちらも数分かかります。2つとも頼んでから、ソースの番号を開いて答えを確かめて待ちます。</small>
+<div class="ui-mock" data-shot-id="05-3">
+<div class="ui-bar"><span>右側 Studio パネル</span><span>マルチメディア生成</span></div>
+<div class="ui-split is-equal">
+<div class="ui-pane"><div class="ui-hit-block"><span class="ui-tag is-blue">音声</span><strong>音声解説</strong><br>▶ 2人の対話でプリントを聴き直す</div></div>
+<div class="ui-pane"><div class="ui-hit-block"><span class="ui-tag is-red">漫画</span><strong>コミック（Comic）</strong><br>スタイルを選んで生成</div></div>
+</div>
+<div class="ui-cap">操作図解 05-3：音声解説もコミックも、右の Studio にあります。</div>
+</div>
+</li>
+</ol>
+
+<div class="warn"><strong>音声とコミックは、先生が試すところまでにしています。</strong>生徒に使わせたり、作ったものを配ったりする前に、勤務校や自治体のガイドラインと、Google の年齢の条件を確かめてください。また、Notebook で作った「サイト」を人に見せるには、相手にも元のノートブックを開く権限が要ります（2026年12月9日現在）。</div>
+
+<div class="check-box" data-course-check="s5">
+<div class="check-head">
+<span class="check-title">できた！チェック（05 Notebook）</span>
+<span class="check-count" data-course-count="s5">0 / 3 完了</span>
+</div>
+<div class="check-list">
+<label class="check-item"><input type="checkbox" data-check="s5-1"><span>手持ちの資料を入れて、出典番号つきの回答を確認できた</span></label>
+<label class="check-item"><input type="checkbox" data-check="s5-2"><span>PPTX スライド出力、または「サイトを作って」で動くページを作れた</span></label>
+<label class="check-item"><input type="checkbox" data-check="s5-3"><span>音声解説またはコミック機能で資料を別の表現に変えられた</span></label>
+</div>
+<div class="check-foot"><span>チェック内容はブラウザに自動保存されます</span><a href="#top" data-page="top">TOP で進捗を見る →</a></div>
+</div>
+
+<div class="pager">
+<a href="#s4" data-page="s4">← 04 自動化へ</a>
+<a href="#s6" data-page="s6">06 学習サイトへ進む →</a>
+</div>
+</section>
+</div>
+
+<!-- ==================== PAGE: 06 ==================== -->
+<div class="page" data-page-panel="s6">
+<section id="s6">
+<div class="head"><span class="no">06</span><h2>Gemini（Canvas）で学習サイトを作成 → 生徒へ共有</h2><span class="time">やってみる 20分</span></div>
+<p class="goal"><b>GOAL</b>単元の要点と確認クイズ、さらに「生徒が使えるプロンプトの一発コピー欄」を備えた学習サイトを Canvas で作り、Classroom で生徒に配る。</p>
+
+<div class="demo-box">
+<div class="demo-head">単元まとめ＋確認クイズ＋生徒用プロンプト一発コピーサイト</div>
+<p>①単元の流れ・要点まとめ、②理解度を確認するミニクイズ、③<strong>学習の途中で生徒がそのままコピーして Gemini に貼れるプロンプト欄</strong>を1ページにした学習サイトを Canvas で作り、「Classroom で共有」で配信します。</p>
+</div>
+
+<ol class="do">
+<li><span class="min">8分</span><a href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a> を開き、入力欄の「＋」→「その他のツール」→「Canvas」を選んで、下の頼み方を貼り、単元・学年を書きかえて送ります。
+<div class="prompt"><div class="prompt-head"><span>Canvas に貼る</span><button type="button" data-copy="p7">コピー</button></div>
+<pre id="p7">中学校〔学年・教科〕の単元「〔単元名〕」を学ぶ生徒向けの、見やすい1ページの学習サイト（HTML）を作ってください。
+
+【入れてほしい3つの要素】
+1. 単元の流れと要点まとめ：3ステップで簡潔に整理する
+2. 理解チェックミニクイズ：3問（選択式・その場で正誤と解説が出る）
+3. 生徒が使う生成AIプロンプト欄：学習の途中で生徒が Gemini に相談するためのプロンプトを2つ載せ、それぞれ横に「ワンクリックでコピー」ボタンを付ける（例：「答えを直接教えずヒントを1つだけ出してもらう」「自分の考えの抜けた視点を問い返してもらう」）
+
+【デザインと動作の条件】
+・白地で文字が大きく、中学生の Chromebook（1366×768）やスマホで見やすいこと
+・外部の重いライブラリは使わず、HTML/CSS/JS の1ファイルで安全に動くこと</pre></div>
+<p class="status" role="status" aria-live="polite"></p>
+<div class="ui-mock" data-shot-id="06-1">
+<div class="ui-bar"><span>Gemini アプリ（学校アカウント）</span><span>モデル：4 Hydrogen 等</span></div>
+<div class="ui-pane">
+<div class="ui-row">入力欄：上の頼み方を貼り付け</div>
+<div class="ui-hit-block"><span class="ui-tag is-red">①</span>入力欄の「＋」→「その他のツール」→ <strong>Canvas</strong></div>
+</div>
+<div class="ui-cap">操作図解 06-1：Canvas を選んでから送ると、学習サイトができます。</div>
+</div>
+</li>
+<li><span class="min">7分</span>できあがったら「プレビュー」にして、①単元の要点、②確認クイズ、③<strong>生徒用プロンプトの「コピー」ボタン</strong>が実際に押して動くか確かめます。<small>修正したい点があれば「クイズを3問に増やして」「文字を大きくして」と追加で頼めます。</small>
+<div class="ui-mock" data-shot-id="06-2">
+<div class="ui-bar"><span>Gemini Canvas 2画面</span><span><span class="ui-mini-btn">コード</span> <span class="ui-hit">② プレビュー表示中</span></span></div>
+<div class="ui-split is-equal">
+<div class="ui-pane"><div class="ui-pane-title">左：チャット指示</div>直したい点があればここへ追加で指示（例：「文字を大きく」）</div>
+<div class="ui-pane"><div class="ui-pane-title">右：生徒が見る学習サイト</div>① 単元まとめ 3ステップ<br>② 確認クイズ（選択式）<br><span class="ui-hit">③ [プロンプトをコピー]</span> ← 押して動作確認</div>
+</div>
+<div class="ui-cap">操作図解 06-2：生徒に配る前に、右側のプレビュー上でクイズとコピーボタンを押して確かめます。</div>
+</div>
+</li>
+<li><span class="min">5分</span>右上の共有のアイコンから<strong>「Classroom で共有」</strong>を選びます。投稿するのは、テスト用のクラスだけにします。<small>テスト用のクラスがなければ、投稿の手前で止めます。自分のクラスに投稿すると、生徒にすぐ届きます。</small>
+<div class="ui-mock" data-shot-id="06-3">
+<div class="ui-bar"><span>Canvas 右上の共有メニュー</span><span><span class="ui-hit">③ 共有 ▾</span></span></div>
+<div class="ui-pane">
+<div class="ui-hit-block"><span class="ui-tag is-green">○</span><strong>Classroom で共有</strong> → クラスと「資料／課題」を選んで投稿</div>
+<div class="ui-row" style="margin-top:6px"><span class="ui-tag">×</span>公開リンクを作成（学校用アカウントでは既定オフ・18歳未満は開けません）</div>
+</div>
+<div class="ui-cap">操作図解 06-3：生徒に配るときは必ず「Classroom で共有」を選びます。</div>
+</div>
+</li>
+</ol>
+
+<div class="warn"><strong>注意：</strong>学校のアカウントでは「一般の公開リンク共有」は既定オフ（18歳未満は利用不可）のため、生徒に配る際は必ず<strong>「Classroom で共有」</strong>機能を使ってください（2026年12月11日現在）。生徒が Gemini を使うのは、<strong>事前学習と保護者の同意が済んでいること</strong>を確かめてからです。くわしくは、勤務校や自治体のガイドラインに合わせてください。</div>
+
+<div class="check-box" data-course-check="s6">
+<div class="check-head">
+<span class="check-title">できた！チェック（06 学習サイト）</span>
+<span class="check-count" data-course-count="s6">0 / 3 完了</span>
+</div>
+<div class="check-list">
+<label class="check-item"><input type="checkbox" data-check="s6-1"><span>Canvas で「単元要点＋クイズ＋生徒用プロンプト欄」のあるサイトを作れた</span></label>
+<label class="check-item"><input type="checkbox" data-check="s6-2"><span>プレビュー上でクイズとプロンプトのコピーボタンが動くか確かめられた</span></label>
+<label class="check-item"><input type="checkbox" data-check="s6-3"><span>「Classroom で共有」の画面まで進めた</span></label>
+</div>
+<div class="check-foot"><span>チェック内容はブラウザに自動保存されます</span><a href="#top" data-page="top">TOP で進捗を見る →</a></div>
+</div>
+
+<div class="pager">
+<a href="#s5" data-page="s5">← 05 Notebook へ</a>
+<a href="#info" data-page="info">考え方・HELP を見る →</a>
+</div>
+</section>
+</div>
+
+<!-- ==================== PAGE: INFO ==================== -->
+<div class="page" data-page-panel="info">
+<section id="why">
+<div class="head"><span class="word">WHY</span><h2>この研修の考え方</h2></div>
+<p class="ask"><b>QUESTION</b>便利になった「余白」で、先生と子どものどんな時間をつくりますか？</p>
+<div class="cards">
+<div><b>1　自分の課題から入る</b>大人は「明日そのまま使える課題」のときに最も学びます（アンドラゴジー／Knowles）。自分の文脈に合う1本を選んでください。</div>
+<div><b>2　「リンクと共有」が土台</b>ツールが変わっても残るのは「誰に・どの権限で見せるか」の設計です。共有して初めて、個人の作業が学校の資産になります。</div>
+<div><b>3　触ってから言葉にする</b>説明を聞いて終わりにせず、まず動かしてから「どこで使えそうか」を隣の先生と話します（経験学習・省察的実践）。</div>
+</div>
+</section>
+
+<section id="help">
+<div class="head"><span class="word">HELP</span><h2>困ったとき</h2></div>
+<table>
+<tr><th>学校でこのページが開けない</th><td>学校のネットワークが、GitHub のページを止めていることがあります。学校の端末で使う前に、一度開けるか確かめてください。</td></tr>
+<tr><th>サイドバーや Workspace Studio が出ない</th><td>ログイン中のアカウントが「学校の Google アカウント」になっているか右上アイコンを確認し、ページを再読み込みしてください。</td></tr>
+<tr><th>プロンプトの「コピー」が反応しない</th><td>ボタンを押すと文が自動で選択されます。そのままパソコンは <code>Ctrl+C</code>（Mac は <code>Cmd+C</code>）、iPad は選択部分をタップして「コピー」を押してください。</td></tr>
+<tr><th>AI にどこまで入れてよいか迷う</th><td>生徒の氏名・成績・健康状態・個別事例は入れません。迷ったら固有名詞を「生徒A」「〇〇」に変えた架空例だけで試してください。</td></tr>
+</table>
+</section>
+
+<section id="refs">
+<div class="head"><span class="word">REFERENCES</span><h2>参考文献・根拠資料</h2></div>
+<ul class="refs">
+<li>文部科学省初等中等教育局（2024年12月26日）「初等中等教育段階における生成AIの利活用に関するガイドライン（Ver.2.0）」</li>
+<li>文部科学省（2025年3月改訂）「教育情報セキュリティポリシーに関するガイドライン」</li>
+<li>中央教育審議会 初等中等教育分科会 教育課程部会（2026年10月5日）「次期学習指導要領 審議まとめ」および教育課程企画特別部会「答申案」（2026年12月7日公表・12月9日確認）</li>
+<li>中央教育審議会（2022年12月19日）「『令和の日本型学校教育』を担う教師の養成・採用・研修等の在り方について（答申）」（中教審第240号）</li>
+<li>03 の3つの手だてと AIAS のレベルの日本語の名前は、筆者が参観した公立中学校の公開研究会（2026年12月）の資料をもとにしています</li>
+<li>Center for Curriculum Redesign（2024年1月）4D Competencies Framework, Rev. 1.2（03 の「育みたい力」5つは、公開研究会の資料の10項目を、この枠組みをもとに筆者がまとめたもので、両者の公式の整理ではありません）</li>
+<li>Perkins, M., Roe, J., Furze, L., &amp; MacVaugh, J. AI Assessment Scale (AIAS) 2.1（<a href="https://aiassessmentscale.com/" target="_blank" rel="noopener">aiassessmentscale.com</a>・2026年8月11日確認）</li>
+</ul>
+<div class="pager">
+<a href="#s6" data-page="s6">← 06 学習サイトへ</a>
+<a href="#top" data-page="top">TOP（一覧・進捗）へ戻る →</a>
+</div>
+</section>
+</div>
+
+<footer>
+<p>作成：勝瀬 駿太／2026年12月11日。Gemini などの機能・名前・画面は、変わることがあります。</p>
+<p>このページは手順の確認と端末内チェック記録のみの静的ページです。入力内容の外部送信は行いません。</p>
+</footer>
+</div>
+
+<script>
+'use strict';
+
+/**
+ * 【ここを書き換えてリンクを設定します】
+ * 空文字（''）のリンクは「URL未設定（準備中）」として安全に表示されます。
+ */
+var CONFIG = {};
+
+var VALID_PAGES = ['top', 's1', 's2', 's3', 's4', 's5', 's6', 'info'];
+var COURSES = ['s1', 's2', 's3', 's4', 's5', 's6'];
+var STORAGE_KEY = 'google_ai_6_progress_v1';
+var progressState = {};
+
+function loadProgress() {
+  try {
+    var raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      var parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === 'object') {
+        progressState = parsed;
+      }
+    }
+  } catch (e) {
+    progressState = {};
+  }
+}
+
+function saveProgress() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(progressState));
+  } catch (e) {
+    // プライベートブラウズやストレージ制限環境でもエラーで止めない
+  }
+}
+
+function renderProgress() {
+  var totalChecked = 0;
+  var totalItems = 0;
+
+  for (var i = 0; i < COURSES.length; i++) {
+    var cid = COURSES[i];
+    var inputs = document.querySelectorAll('input[data-check^="' + cid + '-"]');
+    var cChecked = 0;
+    var cTotal = inputs.length;
+
+    for (var j = 0; j < inputs.length; j++) {
+      var key = inputs[j].getAttribute('data-check');
+      var isChecked = Boolean(progressState[key]);
+      inputs[j].checked = isChecked;
+      var label = inputs[j].closest('.check-item');
+      if (label) {
+        label.classList.toggle('is-checked', isChecked);
+      }
+      if (isChecked) cChecked++;
+    }
+
+    totalChecked += cChecked;
+    totalItems += cTotal;
+
+    var countEl = document.querySelector('[data-course-count="' + cid + '"]');
+    if (countEl) {
+      countEl.textContent = cChecked + ' / ' + cTotal + ' 完了';
+    }
+
+    var badgeEl = document.querySelector('[data-course-badge="' + cid + '"]');
+    if (badgeEl) {
+      badgeEl.classList.remove('is-doing', 'is-done');
+      if (cChecked === 0) {
+        badgeEl.textContent = '0/' + cTotal + ' 未着手';
+      } else if (cChecked < cTotal) {
+        badgeEl.textContent = cChecked + '/' + cTotal + ' 進行中';
+        badgeEl.classList.add('is-doing');
+      } else {
+        badgeEl.textContent = cChecked + '/' + cTotal + ' 完了';
+        badgeEl.classList.add('is-done');
+      }
+    }
+  }
+
+  var pct = totalItems > 0 ? Math.round((totalChecked / totalItems) * 100) : 0;
+  var totalTextEl = document.getElementById('total-progress-text');
+  var totalFillEl = document.getElementById('total-progress-fill');
+  if (totalTextEl) {
+    totalTextEl.textContent = '全体の進捗：' + totalChecked + ' / ' + totalItems + ' 項目完了（' + pct + '%）';
+  }
+  if (totalFillEl) {
+    totalFillEl.style.width = pct + '%';
+  }
+}
+
+function initProgress() {
+  loadProgress();
+  renderProgress();
+
+  document.addEventListener('change', function (e) {
+    var input = e.target;
+    if (!input || !input.matches('input[data-check]')) return;
+    var key = input.getAttribute('data-check');
+    if (input.checked) {
+      progressState[key] = true;
+    } else {
+      delete progressState[key];
+    }
+    saveProgress();
+    renderProgress();
+  });
+
+  var resetBtn = document.getElementById('reset-progress-btn');
+  if (resetBtn) {
+    resetBtn.addEventListener('click', function () {
+      progressState = {};
+      saveProgress();
+      renderProgress();
+    });
+  }
+}
+
+function switchPage(pageId, updateHash) {
+  var id = VALID_PAGES.indexOf(pageId) !== -1 ? pageId : 'top';
+  var panels = document.querySelectorAll('[data-page-panel]');
+  for (var i = 0; i < panels.length; i++) {
+    var isTarget = panels[i].getAttribute('data-page-panel') === id;
+    panels[i].classList.toggle('is-active', isTarget);
+  }
+  var triggers = document.querySelectorAll('.tabs [data-page]');
+  for (var j = 0; j < triggers.length; j++) {
+    var isTab = triggers[j].getAttribute('data-page') === id;
+    triggers[j].classList.toggle('is-active', isTab);
+    if (isTab) {
+      triggers[j].setAttribute('aria-current', 'page');
+    } else {
+      triggers[j].removeAttribute('aria-current');
+    }
+  }
+  window.scrollTo(0, 0);
+  if (updateHash) {
+    try {
+      history.replaceState(null, '', '#' + id);
+    } catch (e) {
+    }
+  }
+}
+
+(function initRouting() {
+  document.addEventListener('click', function (e) {
+    var link = e.target && e.target.closest ? e.target.closest('[data-page]') : null;
+    if (!link) return;
+    e.preventDefault();
+    switchPage(link.getAttribute('data-page'), true);
+  });
+
+  window.addEventListener('hashchange', function () {
+    var h = (location.hash || '').replace(/^#/, '');
+    if (VALID_PAGES.indexOf(h) !== -1) {
+      switchPage(h, false);
+    }
+  });
+
+  var initial = (location.hash || '').replace(/^#/, '');
+  switchPage(VALID_PAGES.indexOf(initial) !== -1 ? initial : 'top', false);
+})();
+
+(function initLinks() {
+  var keys = Object.keys(CONFIG);
+  for (var i = 0; i < keys.length; i++) {
+    var key = keys[i];
+    var url = (CONFIG[key] || '').trim();
+    var linkEl = document.querySelector('[data-config-link="' + key + '"]');
+    var statusEl = document.querySelector('[data-config-status="' + key + '"]');
+    if (!linkEl) continue;
+    if (url && /^https?:\/\//i.test(url)) {
+      linkEl.setAttribute('href', url);
+      linkEl.setAttribute('target', '_blank');
+      linkEl.setAttribute('rel', 'noopener');
+      linkEl.classList.remove('is-disabled');
+      if (statusEl) statusEl.textContent = '';
+    } else {
+      linkEl.classList.add('is-disabled');
+      linkEl.setAttribute('aria-disabled', 'true');
+      linkEl.addEventListener('click', function (e) { e.preventDefault(); });
+      if (statusEl) statusEl.textContent = '※準備中です';
+    }
+  }
+})();
+
+function selectText(el) {
+  var r = document.createRange();
+  r.selectNodeContents(el);
+  var s = getSelection();
+  s.removeAllRanges();
+  s.addRange(r);
+}
+
+document.querySelectorAll('[data-copy]').forEach(function (b) {
+  b.addEventListener('click', async function () {
+    var pre = document.getElementById(b.dataset.copy);
+    if (!pre) return;
+    var box = pre.closest('.prompt');
+    var status = box ? box.nextElementSibling : null;
+    var text = pre.textContent;
+    var timer;
+    try {
+      if (!navigator.clipboard || !navigator.clipboard.writeText) {
+        throw new Error('手動コピー');
+      }
+      await Promise.race([
+        navigator.clipboard.writeText(text),
+        new Promise(function (_, rej) {
+          timer = setTimeout(function () { rej(new Error('時間切れ')); }, 3000);
+        })
+      ]);
+      if (status) status.textContent = 'コピーしました。貼り付けて使います。';
+      b.textContent = 'コピーしました';
+      setTimeout(function () { b.textContent = 'コピー'; }, 2000);
+    } catch (e) {
+      selectText(pre);
+      if (status) {
+        status.textContent = '自動でコピーできませんでした。文を選んだので、長押し（PC は Ctrl+C / Cmd+C）でコピーしてください。';
+      }
+    } finally {
+      clearTimeout(timer);
+    }
+  });
+});
+
+/* 03：授業の1場面を組み立てる */
+(function initWorkshop() {
+  var NL = String.fromCharCode(10);
+  var ABILITIES = [
+    { name: '発想する', desc: '新しい考えを思いつき、広げる力' },
+    { name: '吟味する', desc: '情報や意見を確かめ、根拠で選ぶ力' },
+    { name: '言葉にする', desc: '考えを、根拠をつけて自分の言葉にする力' },
+    { name: 'ともに決める', desc: 'ちがう考えと出会い、話し合って決める力' },
+    { name: 'ふり返る', desc: '自分の学び方を見つめ、次を決める力' }
+  ];
+  var AIAS = [
+    { name: '0 使わない', desc: 'この場面では AI を使わない', rule: '' },
+    { name: 'Lv1 情報収集', desc: '調べる手伝いまで', rule: 'AI は調べる手伝いまで。まとめや結論は生徒が書く。' },
+    { name: 'Lv2 アイデア生成', desc: 'ヒントや見本まで', rule: 'AI はヒントや見本まで。決めるのも、書き上げるのも生徒。' },
+    { name: 'Lv3 編集', desc: '生徒が書いたものを問い返す', rule: '生徒が先に書いたものを、AI が問い返したり直す点を示したりする。書き直すのは生徒。' },
+    { name: 'Lv4 AI が仕上げ', desc: '生徒が評価して選ぶ', rule: 'AI が仕上げたものを、生徒が観点を決めて評価し、選ぶ・直す。' },
+    { name: 'Lv5 完全な AI 利用', desc: '使い方は生徒が説明する', rule: 'AI を自由に使ってよい。ただし、使い方と考えた過程を生徒が説明できるようにする。' }
+  ];
+  var SLOW = [
+    'AI の出力を見る前に、自分の予想を書く',
+    '自分で3つ考えてから、AI を使う',
+    'AI の答えから使わないものを1つ選び、理由を書く',
+    'AI を使わずに、ペアで説明し合う'
+  ];
+  var EXAMPLE = {
+    subject: '技術・中1',
+    scene: '学校生活の小さな困りごとを解決する物のアイデアを、「固定する・まとめる・引っかける…」の6マスにかく場面',
+    ability: '発想する', aias: 'Lv2 アイデア生成',
+    slow: '自分で3マスかいてから、止まった生徒だけが使う。見本をそのままかかず、仕組みをまねしてかく'
+  };
+  var state = { ability: '', aias: '', slow: '' };
+  function $(id) { return document.getElementById(id); }
+  function val(id) { return $(id).value.trim(); }
+  function byName(list, name) {
+    for (var i = 0; i < list.length; i++) { if (list[i].name === name) return list[i]; }
+    return null;
+  }
+  function chip(key, name, desc) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chip';
+    b.setAttribute('data-value', name);
+    b.setAttribute('aria-pressed', 'false');
+    b.textContent = name;
+    if (desc) {
+      var sm = document.createElement('small');
+      sm.textContent = desc;
+      b.appendChild(sm);
+    }
+    b.addEventListener('click', function () {
+      pick(key, state[key] === name ? '' : name);
+      if (key === 'slow') $('w-slow').value = state.slow;
+      render();
+    });
+    document.querySelector('[data-w="' + key + '"]').appendChild(b);
+  }
+  function pick(key, name) {
+    state[key] = name;
+    document.querySelectorAll('[data-w="' + key + '"] .chip').forEach(function (c) {
+      c.setAttribute('aria-pressed', String(c.getAttribute('data-value') === name));
+    });
+  }
+  function render() {
+    var ab = byName(ABILITIES, state.ability), a = byName(AIAS, state.aias), slow = val('w-slow');
+    var lines = [
+      'あなたは、授業づくりを手伝うアシスタントです。',
+      '次の条件で、授業の1場面を一緒に組み立ててください。',
+      '',
+      '■ 教科・学年：' + (val('w-subject') || '〔未入力〕'),
+      '■ 場面：' + (val('w-scene') || '〔未入力〕'),
+      '■ 育みたい資質・能力：' + (ab ? ab.name + '（' + ab.desc + '）' : '〔未選択〕'),
+      '■ AIAS のレベル：' + (a ? a.name + '（' + a.desc + '）' : '〔未選択〕'),
+      ''
+    ];
+    if (a === AIAS[0]) {
+      lines = lines.concat([
+        'この場面では、生徒は AI を使いません。',
+        slow ? 'じっくり考えるポイント：' + slow : '',
+        '',
+        '【出してほしいもの】',
+        '1. AI を使わずに、この資質・能力を深める問いを3つ（中学生が読める言葉で）',
+        '2. なぜこの場面では AI を使わないのかを、生徒に伝える一言',
+        '3. 教師が AI を使うなら、授業の準備のどこで使えるか（1行）'
+      ]);
+    } else {
+      lines = lines.concat([
+        '【守ること】',
+        '- 生徒が使うプロンプトは、AI が答えや完成品を出さない形にする。生徒が選ぶ・比べる・問い返す・自分の言葉で書き直す形にする',
+        '- AIAS のレベルをこえる使い方をさせない。' + (a ? a.rule : ''),
+        '- 生徒が名前や個人のことを書いたら、消すように返す',
+        '- 生徒が読める言葉で、短く',
+        slow ? '- じっくり考えるポイントは「' + slow + '」。これが生きる形にする'
+             : '- 授業の流れの中に「じっくり考えるポイント」を1つ提案する（AI を使う前か後に、生徒が自分で考える場面）',
+        '',
+        '【出してほしいもの】',
+        '1. 生徒が AI に貼る「生徒用プロンプト」（そのまま使える形で、枠で囲む）',
+        '2. AI がどう返すかの例（1往復）',
+        '3. 教師が気をつけること（2行まで）',
+        '',
+        'わからない条件があれば、作る前に1つだけ質問してください。'
+      ]);
+    }
+    $('p3').textContent = lines.join(NL);
+    var miss = [];
+    if (!val('w-subject')) miss.push('教科・学年');
+    if (!val('w-scene')) miss.push('場面');
+    if (!ab) miss.push('育みたい力');
+    if (!a) miss.push('AIAS のレベル');
+    $('w-missing').textContent = miss.length ? 'まだ選んでいないもの：' + miss.join('・') : '';
+  }
+  ABILITIES.forEach(function (x) { chip('ability', x.name, x.desc); });
+  AIAS.forEach(function (x) { chip('aias', x.name, x.desc); });
+  SLOW.forEach(function (t) { chip('slow', t, ''); });
+  ['w-subject', 'w-scene', 'w-slow'].forEach(function (id) { $(id).addEventListener('input', render); });
+  $('w-example').addEventListener('click', function () {
+    $('w-subject').value = EXAMPLE.subject;
+    $('w-scene').value = EXAMPLE.scene;
+    pick('ability', EXAMPLE.ability);
+    pick('aias', EXAMPLE.aias);
+    pick('slow', '');
+    $('w-slow').value = EXAMPLE.slow;
+    render();
+  });
+  render();
+})();
+
+/* 操作図解を、実際の画面の写真に置きかえる（読めないときは図解のまま） */
+function applyShots(map) {
+  document.querySelectorAll('.ui-mock[data-shot-id]').forEach(function (mock) {
+    var id = mock.getAttribute('data-shot-id');
+    if (!map[id] || !map[id].src) return;
+    var oldCap = mock.querySelector('.ui-cap');
+    var fig = buildShot(id, map[id], oldCap ? oldCap.textContent : '');
+    var img = fig.querySelector('img');
+    img.addEventListener('load', function () {
+      if (!mock.parentNode) return;
+      var parent = mock.parentNode;
+      parent.replaceChild(fig, mock);
+      var more = map[id + 'b'];
+      if (more && more.src) parent.insertBefore(buildShot(id + 'b', more, ''), fig.nextSibling);
+    });
+  });
+}
+
+/* 写真1枚ぶんの枠（写真・赤い枠と番号・説明・押すと拡大） */
+function buildShot(id, shot, fallbackCap) {
+  var frame = document.createElement('span');
+  frame.className = 'shot-frame';
+  var img = document.createElement('img');
+  img.alt = shot.alt || '';
+  img.width = shot.w;
+  img.height = shot.h;
+  frame.appendChild(img);
+  (shot.marks || []).forEach(function (m, i) {
+    var el = document.createElement('span');
+    el.className = 'shot-mark' + (m[1] < 8 ? ' is-low' : '');
+    el.style.left = m[0] + '%';
+    el.style.top = m[1] + '%';
+    el.style.width = m[2] + '%';
+    el.style.height = m[3] + '%';
+    var n = document.createElement('b');
+    n.textContent = String(i + 1);
+    el.appendChild(n);
+    frame.appendChild(el);
+  });
+  var open = document.createElement('button');
+  open.type = 'button';
+  open.className = 'shot-open';
+  open.setAttribute('aria-label', '画面の写真を大きく見る');
+  open.appendChild(frame);
+  var fig = document.createElement('figure');
+  fig.className = 'shot';
+  fig.setAttribute('data-shot-id', id);
+  var cap = document.createElement('figcaption');
+  cap.textContent = shot.cap || fallbackCap;
+  fig.appendChild(open);
+  fig.appendChild(cap);
+  open.addEventListener('click', function () { openShot(frame); });
+  img.src = shot.src;
+  return fig;
+}
+
+function openShot(frame) {
+  var dlg = document.createElement('dialog');
+  if (!dlg.showModal) return;
+  dlg.className = 'shot-big';
+  var close = document.createElement('button');
+  close.type = 'button';
+  close.className = 'shot-close';
+  close.textContent = '閉じる';
+  dlg.appendChild(close);
+  dlg.appendChild(frame.cloneNode(true));
+  dlg.addEventListener('click', function () { dlg.close(); });
+  dlg.addEventListener('close', function () { dlg.remove(); });
+  document.body.appendChild(dlg);
+  dlg.showModal();
+}
+
+(function loadShots() {
+  function use(text) {
+    try { applyShots(JSON.parse(text)); } catch (e) { /* 図解のまま使う */ }
+  }
+  if (window.fetch) {
+    fetch('shots.json').then(function (r) { return r.ok ? r.text() : '{}'; }).then(use).catch(function () {});
+  }
+})();
+
+initProgress();
+</script>
+</body>
+</html>
