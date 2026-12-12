@@ -1,6 +1,6 @@
 # 先生のための Google × 生成AI 6選｜手順書
 
-中学校の校内研修のために作った手順書の公開版です。1つ20分で試せます。
+ふだんの Google の使い方を、もう1段階上げる。Google Workspace の活用を、一緒に勉強しましょう。1つ20分で試せます。
 
 - Docs・Sheets・Slides の Gemini
 - Google サイトの作成と共有
